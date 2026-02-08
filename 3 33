@@ -1,0 +1,66 @@
+requests = [95, 180, 34, 119, 11, 123, 62, 64]
+start = 50
+max_track = 199
+
+
+def fcfs(requests, start):
+    head = start
+    total_movement = 0
+    sequence = []
+
+    for r in requests:
+        total_movement += abs(head - r)
+        sequence.append(r)
+        head = r
+
+    return sequence, total_movement
+
+
+
+def sstf(requests, start):
+    pending = requests.copy()
+    head = start
+    total_movement = 0
+    sequence = []
+
+    while pending:
+        closest = min(pending, key=lambda x: abs(x - head))
+        total_movement += abs(head - closest)
+        head = closest
+        sequence.append(closest)
+        pending.remove(closest)
+
+    return sequence, total_movement
+
+
+
+def scan(requests, start, max_track):
+    left = sorted([r for r in requests if r < start])
+    right = sorted([r for r in requests if r >= start])
+
+    sequence = []
+    total_movement = 0
+    head = start
+
+    for r in right:
+        total_movement += abs(head - r)
+        head = r
+        sequence.append(r)
+
+   
+    total_movement += abs(head - max_track)
+    head = max_track
+
+    for r in reversed(left):
+        total_movement += abs(head - r)
+        head = r
+        sequence.append(r)
+
+    return sequence, total_movement
+
+
+
+print("FCFS:", fcfs(requests, start))
+print("SSTF:", sstf(requests, start))
+print("SCAN:", scan(requests, start, max_track))
+
